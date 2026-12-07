@@ -1,0 +1,28 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  routes:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ["5.6", "8.3"]
+    env:
+      PHP_VERSION: ${{ matrix.php }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start MySQL 5.7 + PHP ${{ matrix.php }}
+        run: docker compose up -d --build --wait app
+      - name: Run PHPUnit route tests
+        run: docker compose run --rm --build tests
+      - name: Apache/PHP log
+        if: always()
+        run: docker compose logs app
+      - name: Stop
+        if: always()
+        run: docker compose down -v

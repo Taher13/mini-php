@@ -3,6 +3,11 @@
 class Model
 {
     /**
+     * @var PDO Database connection
+     */
+    public $db = null;
+
+    /**
      * @param object $db A PDO database connection
      */
     function __construct($db)

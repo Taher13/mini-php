@@ -1,0 +1,47 @@
+# Local stack: MySQL 5.7 + Apache/PHP (PHP_VERSION, default 8.3).
+#   docker compose up -d --build app          -> http://localhost:8080
+#   docker compose run --rm --build tests     -> PHPUnit HTTP tests
+# The app shares the db container's network so DB_HOST=127.0.0.1 in application/config/config.php works unchanged.
+services:
+  db:
+    image: mysql:5.7
+    platform: linux/amd64 # mysql:5.7 has no arm64 image; runs emulated on Apple Silicon
+    environment:
+      MYSQL_ROOT_PASSWORD: your_password
+    volumes:
+      - ./_install:/docker-entrypoint-initdb.d:ro
+      - db-data:/var/lib/mysql
+    ports:
+      - "127.0.0.1:8080:80"
+    healthcheck:
+      test: ["CMD", "mysql", "-h127.0.0.1", "-uroot", "-pyour_password", "-e", "SELECT 1 FROM mini.song LIMIT 1"]
+      interval: 3s
+      retries: 60
+
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        PHP_VERSION: ${PHP_VERSION:-8.3}
+    network_mode: service:db
+    volumes:
+      - ./:/var/www/html:ro
+    depends_on:
+      db:
+        condition: service_healthy
+
+  tests:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.test
+    network_mode: service:db
+    environment:
+      APP_URL: http://127.0.0.1
+      DB_DSN: mysql:host=127.0.0.1;dbname=mini;charset=utf8
+      DB_USER: root
+      DB_PASS: your_password
+    profiles: ["test"]
+
+volumes:
+  db-data:

@@ -56,7 +56,7 @@ class Songs extends Controller
      * This is an example of how to handle a GET request.
      * @param int $song_id Id of the to-delete song
      */
-    public function deleteSong($song_id)
+    public function deleteSong($song_id = null)
     {
         // if we have an id of a song that should be deleted
         if (isset($song_id)) {
@@ -73,7 +73,7 @@ class Songs extends Controller
      * This method handles what happens when you move to http://yourproject/songs/editsong
      * @param int $song_id Id of the to-edit song
      */
-    public function editSong($song_id)
+    public function editSong($song_id = null)
     {
         // if we have an id of a song that should be edited
         if (isset($song_id)) {

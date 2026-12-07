@@ -52,11 +52,24 @@ classes and real namespaces.
 
 ## Requirements
 
-- PHP 5.3.0+ (when first released), now it works fine with current stable versions PHP 5.6 and 7.1, 7.2., 7.3 and 7.4. 
-  The latest PHP 8.0 is not tested yet but should also work fine.
+- PHP 5.3.0+ (when first released), now it works fine with current stable versions PHP 5.6, 7.x and 8.3
+  (PHP 5.6 and 8.3 are tested, see "Running the tests" below).
 - MySQL
 - mod_rewrite activated (tutorials below, but there's also [TINY](https://github.com/panique/tiny), a mod_rewrite-less 
 version of MINI)
+
+## Running locally with Docker / running the tests
+
+`docker-compose.yml` starts MySQL 5.7 and Apache with PHP (8.3 by default) using the unchanged `application/config/config.php`:
+
+```bash
+docker compose up -d --build app                    # app on http://localhost:8080
+docker compose run --rm --build tests               # PHPUnit HTTP tests in tests/ against the already running app
+PHP_VERSION=5.6 docker compose up -d --build app    # same stack on another PHP version
+docker compose down -v                              # stop and reset the database
+```
+
+The tests also fail on any PHP warning, notice or deprecation printed into a page.
 
 ## Installation (in Vagrant, 100% automatic)
 
