@@ -5,6 +5,7 @@
 services:
   db:
     image: mysql:5.7
+    platform: linux/amd64 # mysql:5.7 has no arm64 image; runs emulated on Apple Silicon
     environment:
       MYSQL_ROOT_PASSWORD: your_password
     volumes:
