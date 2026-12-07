@@ -9,6 +9,7 @@ services:
       MYSQL_ROOT_PASSWORD: your_password
     volumes:
       - ./_install:/docker-entrypoint-initdb.d:ro
+      - db-data:/var/lib/mysql
     ports:
       - "127.0.0.1:8080:80"
     healthcheck:
@@ -42,3 +43,6 @@ services:
     depends_on:
       - app
     profiles: ["test"]
+
+volumes:
+  db-data:
