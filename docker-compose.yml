@@ -10,7 +10,7 @@ services:
     volumes:
       - ./_install:/docker-entrypoint-initdb.d:ro
     ports:
-      - "8080:80"
+      - "127.0.0.1:8080:80"
     healthcheck:
       test: ["CMD", "mysql", "-h127.0.0.1", "-uroot", "-pyour_password", "-e", "SELECT 1 FROM mini.song LIMIT 1"]
       interval: 3s
