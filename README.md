@@ -64,7 +64,7 @@ version of MINI)
 
 ```bash
 docker compose up -d --build app                    # app on http://localhost:8080
-docker compose run --rm --build tests               # PHPUnit HTTP tests in tests/ against the running app
+docker compose run --rm --build tests               # PHPUnit HTTP tests in tests/ against the already running app
 PHP_VERSION=5.6 docker compose up -d --build app    # same stack on another PHP version
 docker compose down -v                              # stop and reset the database
 ```
